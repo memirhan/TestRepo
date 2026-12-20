@@ -24,8 +24,8 @@ def get_db():
 @app.route("/users/search")
 def search_users():
     name = request.args.get("name", "")
-    query = f"SELECT id, name, email FROM users WHERE name = '{name}'"
-    rows = get_db().execute(query).fetchall()
+    query = "SELECT id, name, email FROM users WHERE name = ?"
+    rows = get_db().execute(query, (name,)).fetchall()
     return jsonify(rows)
 
 
