@@ -16,8 +16,9 @@
         function addComment() {
             const input = document.getElementById("comment").value;
 
-            document.getElementById("comments").innerHTML +=
-                "<p>" + input + "</p>";
+            const p = document.createElement('p');
+            p.textContent = input;
+            document.getElementById('comments').appendChild(p);
         }
     </script>
 
