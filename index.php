@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>XSS Demodddd</title>
+    <title>XSS Demoddsdd</title>
 </head>
 <body>
 
@@ -16,9 +16,9 @@
         function addComment() {
             const input = document.getElementById("comment").value;
 
-            // ❌ Güvensiz: Kullanıcı girdisi doğrudan HTML olarak ekleniyor.
-            document.getElementById("comments").innerHTML +=
-                "<p>" + input + "</p>";
+            const p = document.createElement('p');
+            p.textContent = input;
+            document.getElementById('comments').appendChild(p);
         }
     </script>
 
